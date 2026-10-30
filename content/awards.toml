@@ -2,6 +2,13 @@ type = "card"
 title = "Awards & Grants"
 
 [[items]]
+title = "Best Presentation Award"
+subtitle = "IBIS2026, 29th Workshop on Information-Based Induction Sciences"
+date = "2026"
+content = "[Official announcement](https://ibisml.org/ibis2026/awards/)."
+tags = ["Award"]
+
+[[items]]
 title = "JST ARiSE, International/Convergence"
 subtitle = "Japan Science and Technology Agency"
 date = "2026 -"
