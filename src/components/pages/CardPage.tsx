@@ -76,7 +76,7 @@ function renderItem(item: CardItem, index: number, embedded: boolean, compactTit
         : `${embedded ? "text-lg" : "text-xl"} font-semibold`;
 
     return (
-        <li key={`${item.title}-${item.date || index}`} className="py-4 first:pt-0">
+        <li key={`${item.title}-${item.subtitle || ''}-${item.date || index}`} className="py-4 first:pt-0">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                 <h4 className={`${titleClass} text-primary leading-snug`}>
                     {item.title}
@@ -126,17 +126,10 @@ function TalksList({ items, embedded }: { items: CardItem[]; embedded: boolean }
     );
 }
 
-function AwardsGrantsList({ items, embedded }: { items: CardItem[]; embedded: boolean }) {
-    const grants = items.filter((item) => itemHasTag(item, 'Grant') || itemHasTag(item, 'Fellowship'));
-    const awards = items.filter((item) => itemHasTag(item, 'Award'));
-    const sections = [
-        { title: 'Grants & Fellowships', items: grants },
-        { title: 'Awards', items: awards },
-    ].filter((section) => section.items.length > 0);
-
+function SectionedList({ sections, embedded }: { sections: { title: string; items: CardItem[] }[]; embedded: boolean }) {
     return (
         <div className="space-y-10">
-            {sections.map((section) => (
+            {sections.filter((section) => section.items.length > 0).map((section) => (
                 <section key={section.title}>
                     <h2 className={`${embedded ? "text-lg" : "text-xl"} font-serif font-semibold text-primary mb-3`}>
                         {section.title}
@@ -146,6 +139,28 @@ function AwardsGrantsList({ items, embedded }: { items: CardItem[]; embedded: bo
             ))}
         </div>
     );
+}
+
+function AwardsGrantsList({ items, embedded }: { items: CardItem[]; embedded: boolean }) {
+    const grants = items.filter((item) => itemHasTag(item, 'Grant') || itemHasTag(item, 'Fellowship'));
+    const awards = items.filter((item) => itemHasTag(item, 'Award'));
+    const sections = [
+        { title: 'Grants & Fellowships', items: grants },
+        { title: 'Awards', items: awards },
+    ];
+    return <SectionedList sections={sections} embedded={embedded} />;
+}
+
+function ExperienceList({ items, embedded }: { items: CardItem[]; embedded: boolean }) {
+    const service = items.filter((item) => itemHasTag(item, 'Conference Organization') || itemHasTag(item, 'Research Administration'));
+    const teaching = items.filter((item) => itemHasTag(item, 'Teaching') || itemHasTag(item, 'Teaching Assistant'));
+    const experience = items.filter((item) => !service.includes(item) && !teaching.includes(item));
+    const sections = [
+        { title: 'Research & Professional Experience', items: experience },
+        { title: 'Academic Service & Research Administration', items: service },
+        { title: 'Teaching', items: teaching },
+    ];
+    return <SectionedList sections={sections} embedded={embedded} />;
 }
 
 export default function CardPage({ config, embedded = false }: { config: CardPageConfig; embedded?: boolean }) {
@@ -173,6 +188,8 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                 <TalksList items={config.items} embedded={embedded} />
             ) : isAwardsPage ? (
                 <AwardsGrantsList items={config.items} embedded={embedded} />
+            ) : config.title === 'Experience' ? (
+                <ExperienceList items={config.items} embedded={embedded} />
             ) : (
                 <SimpleList items={config.items} embedded={embedded} />
             )}

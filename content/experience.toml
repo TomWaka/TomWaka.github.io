@@ -1,6 +1,5 @@
 type = "card"
 title = "Experience"
-description = "Research, professional, and project experience."
 
 [[items]]
 title = "Postdoctoral Researcher"
@@ -8,13 +7,6 @@ subtitle = "Deep Learning Theory Team, RIKEN Center for Advanced Intelligence Pr
 date = "2025 -"
 content = "Research on statistical learning theory, Bayesian methods, and theoretical foundations of modern machine learning."
 tags = ["Research", "RIKEN AIP"]
-
-[[items]]
-title = "Data Scientist"
-subtitle = "Nospare Inc."
-date = "2021 - 2023"
-content = "Worked on data science projects using statistical modeling and applied machine learning."
-tags = ["Industry", "Data Science"]
 
 [[items]]
 title = "Research Assistant"
@@ -31,6 +23,13 @@ content = "Worked under the guidance of Masaaki Imaizumi at the Graduate School 
 tags = ["Research Assistant"]
 
 [[items]]
+title = "Data Scientist"
+subtitle = "Nospare Inc."
+date = "2021 - 2023"
+content = "Worked on data science projects using statistical modeling and applied machine learning."
+tags = ["Industry", "Data Science"]
+
+[[items]]
 title = "Translation Assistant"
 subtitle = "Bayesian Statistics Book Project"
 date = "2021"
@@ -38,9 +37,36 @@ content = "Assisted with translating a Bayesian statistics book from English to 
 tags = ["Bayesian Statistics", "Translation"]
 
 [[items]]
+title = "Local Organizing Chair"
+subtitle = "Conference on Learning Theory (COLT)"
+date = "2027"
+content = "[Conference website](https://learningtheory.org/colt2027/)."
+tags = ["Conference Organization"]
+
+[[items]]
+title = "Local Chair"
+subtitle = "Conference on Parsimony and Learning (CPAL)"
+date = "2027"
+content = "[Organization committee](https://cpal.cc/organization_committee/)."
+tags = ["Conference Organization"]
+
+[[items]]
+title = "Project Coordinator"
+subtitle = "JST ERATO, SUZUKI Mathematical AI Informatics"
+content = "[Project website](https://www.jst.go.jp/erato/en/research_area/ongoing/jpmjer2601_en.html)."
+tags = ["Research Administration"]
+
+[[items]]
+title = "Lecturer"
+subtitle = "Machine Learning, UTokyo Extension Co., Ltd."
+date = "2026"
+content = "[UTokyo Data Science School](https://www.utokyo-ext.co.jp/datascience/dss)."
+tags = ["Teaching"]
+
+[[items]]
 title = "Teaching Assistant"
 subtitle = "Advanced Mathematical Statistics 1 and 2, Graduate School of Economics, The University of Tokyo"
-date = "2023"
+date = "2021, 2023"
 tags = ["Teaching Assistant"]
 
 [[items]]
@@ -53,10 +79,4 @@ tags = ["Teaching Assistant"]
 title = "Teaching Assistant"
 subtitle = "Probability Theory 1, The University of Tokyo"
 date = "2022"
-tags = ["Teaching Assistant"]
-
-[[items]]
-title = "Teaching Assistant"
-subtitle = "Advanced Mathematical Statistics 1 and 2, Graduate School of Economics, The University of Tokyo"
-date = "2021"
 tags = ["Teaching Assistant"]
