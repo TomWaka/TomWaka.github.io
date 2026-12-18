@@ -1,5 +1,9 @@
 [[news]]
 date = "2026-12"
+content = "Diffusion Transformers are Provably Optimal In-context Generators was accepted to ICLR."
+
+[[news]]
+date = "2026-12"
 content = "New preprint: Coherent Amortized Evidence Synthesis for Hierarchical Bayesian Models (arXiv:2612.02128)."
 
 [[news]]
